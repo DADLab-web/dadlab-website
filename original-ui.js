@@ -38,9 +38,9 @@
     actions.className = 'technical-detail-actions';
     const papers = document.createElement('a');
     papers.href = '#related-papers';
-    papers.textContent = '查看关联论文 ↗';
+    papers.textContent = '查看关联论文';
     papers.className = 'technical-detail-primary';
-    actions.append(papers, document.getElementById('article-origin'));
+    actions.append(papers);
     translation.after(actions);
 
     const original = article.querySelector('[data-archived-article-metadata]')?.closest('.source-block');

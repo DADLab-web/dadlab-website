@@ -32,6 +32,14 @@
 .original-ui .hero-photo .original-photo { opacity: 0; }
 .original-ui .hero-photo:is(:hover,:focus-within) .photo-console { background: var(--brand-photo-overlay); }
 .original-ui .hero-photo:is(:hover,:focus-within) :is(.photo-count,.photo-button,.original-photo) { opacity: 1; }
+.original-ui .hero-photo .original-photo {
+  width: auto;
+  height: auto;
+  padding: 8px 11px;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+}
 .original-ui .hero-photo .photo-dots { gap: 13px; }
 .original-ui .hero-photo .photo-dots button {
   width: 12px;
@@ -86,10 +94,6 @@
   font-size: 17px;
   color: var(--original-blue);
 }
-.original-ui .original-lab-intro { background: var(--brand-soft); }
-.original-ui .original-lab-intro .hero-title { padding-top: 0; }
-.original-ui .original-lab-intro h1 { font-size: clamp(29px,4vw,52px); }
-.original-ui .original-lab-intro .hero-line-mask { display: inline-block; margin-right: .22em; }
 .original-ui .original-publications {
   background: var(--brand-navy) url("assets/original-publications.jpg") center / cover no-repeat;
   color: #fff;
@@ -103,7 +107,7 @@
   background: #002c69cd;
   z-index: -1;
 }
-.original-ui .original-publications :is(.eyebrow, .text-link, .record > time, .record-arrow) { color: #fff; }
+.original-ui .original-publications :is(.eyebrow, .text-link, .record > time) { color: #fff; }
 .original-ui .original-publications .record { border-color: #ffffff4d; }
 .original-ui .original-publications .record:hover { background: #ffffff26; }
 .original-ui #technical.home-preview .tech-grid {
@@ -387,7 +391,6 @@
   font-weight: 700;
 }
 .technical-detail-primary:hover { background: var(--brand-teal); }
-.technical-detail .article-page #article-origin { margin: 0; }
 .technical-detail .article-page .source-body {
   margin-top: 28px;
   padding-top: 24px;
@@ -520,17 +523,12 @@
   transition: opacity 200ms ease;
 }
 .original-ui #news-records .record:is(:hover, :focus-visible, :active)::before { opacity: 1; }
-.original-ui #news-records .record h3,
-.original-ui #news-records .record .record-arrow {
+.original-ui #news-records .record h3 {
   transition: color 200ms ease, transform 260ms var(--motion-ease);
 }
 .original-ui #news-records .record:is(:hover, :focus-visible, :active) h3 {
   color: var(--brand-navy);
   transform: translateX(4px);
-}
-.original-ui #news-records .record:is(:hover, :focus-visible, :active) .record-arrow {
-  color: var(--brand-navy);
-  transform: translate(3px, -3px);
 }
 @media (max-width: 700px) {
   .original-ui #navigation .activity-toggle { width: 100%; justify-content: space-between; }
@@ -539,5 +537,5 @@
   .original-ui #lab-life .life-preview-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .original-ui #news-records .record:is(:hover, :focus-visible, :active) :is(h3, .record-arrow) { transform: none; }
+  .original-ui #news-records .record:is(:hover, :focus-visible, :active) h3 { transform: none; }
 }

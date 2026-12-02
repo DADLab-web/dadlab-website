@@ -73,10 +73,7 @@ function records(type, target, more) {
       time.textContent = time.dateTime = item.date;
       const title = document.createElement('h3');
       title.textContent = item.title;
-      const arrow = document.createElement('span');
-      arrow.className = 'record-arrow';
-      arrow.textContent = '↗';
-      link.append(time, title, arrow);
+      link.append(time, title);
       root.append(link);
     }
     count += limit;
@@ -129,23 +126,18 @@ if (articleBody) {
   const id = new URLSearchParams(location.search).get('id');
   const article = data.pages[id];
   const title = document.querySelector('#article-title');
-  const origin = document.querySelector('#article-origin');
+  const heading = document.querySelector('#article-heading');
   if (article) {
     document.title = article.title + ' — DADLab';
     document.querySelector('#article-date').textContent = article.date;
     title.textContent = article.title;
-    origin.hidden = !article.url;
-    if (article.url) {
-      origin.href = article.url;
-      if (id.startsWith('upload-paper-')) origin.textContent = '原文 ↗';
-    }
     if (article.attachment) {
       const attachment = document.createElement('a');
       attachment.className = 'paper-download';
       attachment.href = article.attachment;
       attachment.download = article.title + '.pdf';
       attachment.textContent = '下载论文 PDF';
-      origin.after(attachment);
+      heading.append(attachment);
     }
     articleBody.innerHTML = article.html;
     removeArchivedFooter(articleBody);
@@ -160,9 +152,11 @@ if (articleBody) {
     });
   } else {
     title.textContent = '内容未找到';
-    origin.href = 'index.html';
-    origin.textContent = '返回首页 ↗';
-    origin.removeAttribute('target');
+    const home = document.createElement('a');
+    home.className = 'text-link';
+    home.href = 'index.html';
+    home.textContent = '返回首页';
+    heading.append(home);
   }
 }
 const hero=document.querySelector('.hero-image'),photoButton=document.querySelector('#next-photo');if(hero&&photoButton){const files=Object.keys(data.assets),full=document.querySelector('.original-photo'),slides=['69bf70f9c85f50ac1f7099f80e792501.jpg','088fb32a8d8f3cb9f0af3c2ac57081a1.jpg'].map(name=>data.assets[files.find(u=>u.endsWith('/'+name))].file);let slide=0;photoButton.onclick=()=>{slide=1-slide;hero.src=slides[slide];full.href=slides[slide];photoButton.innerHTML=`0${slide+1} / 02 <span>→</span>`}}

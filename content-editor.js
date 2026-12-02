@@ -199,7 +199,7 @@
       const result = await editorAction('publish');
       const link = document.createElement('a');
       link.href = 'https://github.com/DADLab-web/dadlab-website/commit/' + result.commit;
-      link.textContent = '查看 GitHub 提交 ↗';
+      link.textContent = '查看 GitHub 提交';
       link.target = '_blank';
       link.rel = 'noopener';
       status.replaceChildren(result.changed ? '已推送到 GitHub，Pages 部署状态可在仓库中查看。 ' : 'GitHub 已是当前版本。 ', link);

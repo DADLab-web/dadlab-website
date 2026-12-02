@@ -249,7 +249,7 @@
         const row = element('li');
         const link = element('a', '', 'member-card');
         link.href = href;
-        const action = element('span', '查看简介 ↗', 'member-card-action');
+        const action = element('span', '查看简介', 'member-card-action');
         action.setAttribute('aria-hidden', 'true');
         link.append(photo(item.image), element('h4', item.title), action);
         row.append(link);
@@ -260,7 +260,7 @@
         const link = element('a');
         link.href = href;
         const portrait = element('div', '', 'portrait');
-        portrait.append(photo(item.image), element('span', '↗'));
+        portrait.append(photo(item.image));
         link.append(portrait, element('h4', item.title));
         card.append(link, element('p', groups[item.group], 'member-role'));
         home.append(card);
@@ -296,7 +296,6 @@
       button.dataset.lifeIndex = String(photos.length);
       button.setAttribute('aria-label', '查看照片 ' + item.title);
       const caption = element('span', item.title);
-      caption.append(element('b', '↗'));
       button.append(photo(item.image), caption);
       gallery.append(button);
       photos.push({ file: imageUrl(item.image), title: item.title });

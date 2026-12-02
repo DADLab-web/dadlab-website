@@ -3,7 +3,15 @@ const d=window.DADLAB,c=d.categories;if(!c)return;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
 const url = (kind, id) => kind === 'research' ? 'research-' + id + '.html#category-' + id : technologyUrl(id);
 function link(text,href){const a=el('a',text);a.href=href;return a}
-function relations(p){const box=el('div');box.className='paper-relations';for(const kind of ['research','technology']){const cat=c[kind].find(x=>x.id===p[kind]);box.append(link(cat.title+' ↗',url(kind,cat.id)))}if(p.classificationNote)box.append(el('small',p.classificationNote));return box}
+function relations(paper) {
+  const box = el('div');
+  box.className = 'paper-relations';
+  for (const kind of ['research', 'technology']) {
+    const category = c[kind].find(category => category.id === paper[kind]);
+    box.append(link(category.title, url(kind, category.id)));
+  }
+  return box;
+}
 function card(p){const a=el('article');a.className='linked-paper';const dest=link('',detailUrl(p.id)),im=el('img');im.src=p.preview;im.alt=p.title;im.loading='lazy';dest.append(im,el('h3',p.title));a.append(dest,el('time',p.date),relations(p));return a}
 function appendRelatedPapers(section, papers, headingTag = 'h3') {
   const heading = el('div');
@@ -29,7 +37,8 @@ for(const cat of c[kind]){
  block.append(el('h2',cat.title));
  if(cat.description){const intro=el('p',cat.description);intro.className='direction-intro';block.append(intro)}
  if(cat.keywords){const tags=el('p',cat.keywords);tags.className='direction-keywords';block.append(tags)}
- if(cat.sourceId)block.append(link('完整方向介绍 ↗',detailUrl(cat.sourceId)));if(cat.sourceUrl)block.append(link(' 原站方向与论文列表 ↗',cat.sourceUrl));
+ if (cat.sourceId) block.append(link('完整方向介绍', detailUrl(cat.sourceId)));
+ if (cat.sourceUrl) block.append(link('原站方向与论文列表', cat.sourceUrl));
  const papers = d.publications.filter(p => cat.paperIds && !p.uploaded ? cat.paperIds.includes(p.id) : p.research === cat.id);
  appendRelatedPapers(block, papers);
  content.append(block);
@@ -67,6 +76,5 @@ if (body && route) {
   body.after(related);
   if (location.hash === '#related-papers') requestAnimationFrame(() => related.scrollIntoView());
 }
-const origin=document.querySelector('#article-origin');if(origin&&paper&&!paper.source)origin.hidden=true;
 function annotate(){document.querySelectorAll('#papers > .record').forEach(a=>{if(a.querySelector('.category-label'))return;const p=d.publications.find(p=>a.href.endsWith(encodeURIComponent(p.id)));if(!p)return;const label=el('small',c.research.find(x=>x.id===p.research).title+' · '+c.technology.find(x=>x.id===p.technology).title);label.className='category-label';a.querySelector('h3').append(label)})}annotate();const papers=document.querySelector('#papers');if(papers)new MutationObserver(annotate).observe(papers,{childList:true});
 })();
