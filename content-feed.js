@@ -15,6 +15,7 @@
   }
 
   const localMedia = /^assets\/uploads\/[a-f0-9]{64}\.(?:jpg|png|gif|webp)$/;
+  const archiveMedia = /^assets\/[a-f0-9]{20}\.(?:jpe?g|png|gif|webp|svg|bmp|avif)$/i;
   const localPdf = /^assets\/uploads\/[a-f0-9]{64}\.pdf$/;
 
   function imageUrl(value) {
@@ -30,7 +31,7 @@
 
   const paperTags = new Set([
     'P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'LI', 'TABLE', 'THEAD', 'TBODY', 'TFOOT',
-    'TR', 'TD', 'TH', 'STRONG', 'EM', 'B', 'I', 'SUB', 'SUP', 'BR', 'BLOCKQUOTE', 'A', 'IMG',
+    'TR', 'TD', 'TH', 'STRONG', 'EM', 'B', 'I', 'SUB', 'SUP', 'BR', 'HR', 'BLOCKQUOTE', 'A', 'IMG',
   ]);
   const discardedTags = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH']);
   const footnote = /^(?:footnote|endnote)(?:-ref)?-[\w-]+$/;
@@ -66,6 +67,7 @@
   }
 
   function normalizeDocument(html, type = 'paper') {
+    const archived = type === 'archive';
     const template = document.createElement('template');
     template.innerHTML = html;
     const body = element('div', '', 'paper-content');
@@ -84,7 +86,8 @@
       const output = element(tag === 'H1' ? 'h2' : tag.toLowerCase());
       if (footnote.test(input.id)) output.id = input.id;
       if (tag === 'IMG') {
-        const src = imageUrl(input.getAttribute('src'));
+        const value = input.getAttribute('src');
+        const src = archived && archiveMedia.test(value) ? value : imageUrl(value);
         if (!src) return;
         output.setAttribute('src', src);
         output.alt = input.getAttribute('alt') || '';
@@ -92,7 +95,9 @@
       }
       if (tag === 'A') {
         const value = input.getAttribute('href') || '';
-        const href = httpUrl(value) || (value.startsWith('#') && footnote.test(value.slice(1)) ? value : '');
+        const local = archived && /^article\.html\?id=[a-f0-9]{16}$/.test(value);
+        const reference = value.startsWith('#') && footnote.test(value.slice(1));
+        const href = local || reference ? value : httpUrl(value);
         if (href) output.setAttribute('href', href);
       }
       if (tag === 'TD' || tag === 'TH') {
@@ -112,6 +117,14 @@
       }
     }
     for (const node of template.content.childNodes) copy(node, body);
+    if (archived) {
+      const caption = /^(?:(?:fig(?:ure)?\.?|table)\s*[A-Z]?\d+[a-z]?\s*[.:：]|[图表]\s*[A-Z]?\d+[a-z]?\s*[.：:、])/i;
+      for (const paragraph of body.querySelectorAll('p')) {
+        const text = paragraph.textContent.trim();
+        if (!text && !paragraph.querySelector('img')) paragraph.remove();
+        else if (caption.test(text)) paragraph.classList.add('paper-caption');
+      }
+    }
     return type === 'paper' ? trimPaper(body) : body;
   }
 

@@ -139,10 +139,15 @@ if (articleBody) {
       attachment.textContent = '下载论文 PDF';
       heading.append(attachment);
     }
-    articleBody.innerHTML = article.html;
-    removeArchivedFooter(articleBody);
-    trimArchivedArticleControls(articleBody);
-    updateLinks(articleBody);
+    const archived = window.DADLABArchivedArticles?.[id];
+    if (archived) {
+      articleBody.append(window.DADLABContent.normalizeDocument(archived, 'archive'));
+    } else {
+      articleBody.innerHTML = article.html;
+      removeArchivedFooter(articleBody);
+      trimArchivedArticleControls(articleBody);
+      updateLinks(articleBody);
+    }
     document.querySelector('.page-intro h1').textContent = 'DADLab';
     document.querySelector('.page-intro .eyebrow').textContent = article.title;
     articleBody.addEventListener('click', event => {
